@@ -48,10 +48,12 @@ export default function HabitDetail() {
   const stats = (() => {
     if (!habit) return { streak: 0, total: 0, missed: 0, totalHours: 0 }
     const start = new Date('2026-04-01')
+    const end   = new Date('2026-06-30')
     const today = new Date(date)
+    const cap   = today < end ? today : end
     let total = 0, missed = 0, totalHours = 0
     const cur = new Date(start)
-    while (cur <= today) {
+    while (cur <= cap) {
       const ds   = cur.toISOString().split('T')[0]
       const done = completions[ds]?.[id]?.done
       if (done) { total++; totalHours += completions[ds][id].hours || 0 }
@@ -180,8 +182,8 @@ export default function HabitDetail() {
           {/* Streak grid */}
           <div style={{ ...glassCard, padding: '20px', overflow: 'hidden' }}>
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-semibold text-sm text-white">April – May 2026</h2>
-              <span className="text-xs" style={{ color: 'rgba(255,255,255,0.3)' }}>{stats.total} / 61 days</span>
+              <h2 className="font-semibold text-sm text-white">April – June 2026</h2>
+              <span className="text-xs" style={{ color: 'rgba(255,255,255,0.3)' }}>{stats.total} / 91 days</span>
             </div>
             <StreakGrid habitId={id} completions={completions} />
             {/* Legend */}
