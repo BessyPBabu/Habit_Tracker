@@ -19,6 +19,9 @@ export default function Habits() {
   const [form,      setForm]      = useState(EMPTY)
   const [showIcons, setShowIcons] = useState(false)
   const [drag,      setDrag]      = useState(null)
+  const [notifPerm, setNotifPerm] = useState(
+    typeof Notification !== 'undefined' ? Notification.permission : 'unsupported'
+  )
 
   useEffect(() => {
     // Migrate old emoji icons to new icon keys
@@ -56,6 +59,11 @@ export default function Habits() {
   }
   const onDragEnd = () => setDrag(null)
 
+  const requestNotifPermission = () => {
+    if (typeof Notification === 'undefined') return
+    Notification.requestPermission().then(setNotifPerm)
+  }
+
   const cardBg   = 'rgba(255,255,255,0.09)'
   const cardBdr  = '1px solid rgba(255,255,255,0.12)'
   const inputSty = { background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.2)', color: '#fff', caretColor: '#4ade80' }
@@ -76,6 +84,27 @@ export default function Habits() {
             </button>
           </div>
           <p className="text-white/25 text-xs mb-6">Drag to reorder · tap edit · tap chart to see streak</p>
+
+          {/* Notification permission banner */}
+          {notifPerm === 'default' && (
+            <div className="rounded-2xl px-4 py-3 mb-4 flex items-center justify-between gap-3"
+              style={{ background: 'rgba(74,222,128,0.12)', border: '1px solid rgba(74,222,128,0.3)' }}>
+              <div>
+                <p className="text-sm font-semibold text-white">Enable habit reminders</p>
+                <p className="text-xs text-white/40">Browser alert + sound at each habit's target time</p>
+              </div>
+              <button onClick={requestNotifPermission}
+                className="px-4 py-2 rounded-xl text-xs font-semibold text-white shrink-0" style={{ background: '#16a34a' }}>
+                Enable
+              </button>
+            </div>
+          )}
+          {notifPerm === 'denied' && (
+            <p className="text-xs text-white/30 mb-4">Notifications are blocked — allow them in your browser's site settings to get reminders.</p>
+          )}
+          {notifPerm === 'granted' && (
+            <p className="text-xs mb-4" style={{ color: 'rgba(74,222,128,0.6)' }}>🔔 Reminders are on — keep this tab open to receive them.</p>
+          )}
 
           {/* Form */}
           {showForm && (

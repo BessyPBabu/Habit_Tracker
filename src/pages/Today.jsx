@@ -118,7 +118,7 @@ export default function Today() {
           <div className="flex flex-col gap-2.5">
             {habits.map(habit => {
               const done    = isDone(habit.id)
-              const iconKey = EMOJI_TO_ICON[habit.icon] || 'target'
+              const iconKey = EMOJI_TO_ICON[habit.icon] || habit.icon || 'target'
               return (
                 <div key={habit.id} className="rounded-2xl px-4 py-4 transition-all"
                   style={{

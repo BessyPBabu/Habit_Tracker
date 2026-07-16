@@ -1,6 +1,6 @@
-const GRID_START = '2026-04-01'
-const START_DOW  = 3   // Wednesday (Apr 1, 2026)
-const TOTAL_DAYS = 91  // Apr(30) + May(31) + Jun(30)
+const GRID_START = '2026-07-01'
+const START_DOW  = 3   // Wednesday (Jul 1, 2026)
+const TOTAL_DAYS = 184 // Jul(31)+Aug(31)+Sep(30)+Oct(31)+Nov(30)+Dec(31)
 const DAY_LABELS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
 
 const fmt = d => d.toISOString().split('T')[0]
@@ -15,7 +15,7 @@ const COLORS = {
 
 export default function StreakGrid({ habitId, completions }) {
   const todayDate  = fmt(new Date())
-  const totalCells = Math.ceil((START_DOW + TOTAL_DAYS) / 7) * 7  // 98
+  const totalCells = Math.ceil((START_DOW + TOTAL_DAYS) / 7) * 7
 
   const cells = Array.from({ length: totalCells }, (_, i) => {
     const dayIdx = i - START_DOW
@@ -35,8 +35,11 @@ export default function StreakGrid({ habitId, completions }) {
   for (let w = 0; w < totalCells / 7; w++) WEEKS.push(cells.slice(w * 7, w * 7 + 7))
 
   // First week of each month inside the grid
-  const mayWeek = Math.floor((START_DOW + 30) / 7)  // May 1 = day 30 → week 4
-  const junWeek = Math.floor((START_DOW + 61) / 7)  // Jun 1 = day 61 → week 9
+  const augWeek = Math.floor((START_DOW + 31) / 7)   // Aug 1 = day 31
+  const sepWeek = Math.floor((START_DOW + 62) / 7)   // Sep 1 = day 62
+  const octWeek = Math.floor((START_DOW + 92) / 7)   // Oct 1 = day 92
+  const novWeek = Math.floor((START_DOW + 123) / 7)  // Nov 1 = day 123
+  const decWeek = Math.floor((START_DOW + 153) / 7)  // Dec 1 = day 153
 
   return (
     <div style={{ overflowX: 'auto' }}>
@@ -57,7 +60,8 @@ export default function StreakGrid({ habitId, completions }) {
           <div style={{ display: 'flex', gap: 2, height: 16, marginBottom: 2, alignItems: 'flex-end' }}>
             {WEEKS.map((_, wi) => (
               <div key={wi} style={{ width: 11, fontSize: 9, color: 'rgba(255,255,255,0.35)', textAlign: 'center' }}>
-                {wi === 0 ? 'Apr' : wi === mayWeek ? 'May' : wi === junWeek ? 'Jun' : ''}
+                {wi === 0 ? 'Jul' : wi === augWeek ? 'Aug' : wi === sepWeek ? 'Sep'
+                  : wi === octWeek ? 'Oct' : wi === novWeek ? 'Nov' : wi === decWeek ? 'Dec' : ''}
               </div>
             ))}
           </div>

@@ -174,7 +174,7 @@ export default function Landing() {
               </div>
               <div className="grid grid-cols-3 gap-2">
                 {habits.map(h => {
-                  const iconKey = EMOJI_TO_ICON[h.icon] || 'target'
+                  const iconKey = EMOJI_TO_ICON[h.icon] || h.icon || 'target'
                   return (
                     <div key={h.id} className="rounded-xl px-2 py-3 text-center" style={{ background: 'rgba(255,255,255,0.1)' }}>
                       <div className="flex justify-center mb-1.5">
