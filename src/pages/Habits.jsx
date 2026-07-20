@@ -216,7 +216,7 @@ export default function Habits() {
                       <Icon name="write" size={15} color="rgba(255,255,255,0.45)" />
                     </button>
                     <button onClick={() => navigate(`/habit/${h.id}`)} className="w-8 h-8 flex items-center justify-center rounded-xl transition-all" title="Streak">
-                      <Icon name="bolt" size={15} color="rgba(255,255,255,0.45)" />
+                      <Icon name="fire" size={15} color="rgba(255,255,255,0.45)" />
                     </button>
                     <button onClick={() => deleteHabit(h.id)} className="w-8 h-8 flex items-center justify-center rounded-xl text-lg font-light transition-all"
                       style={{ color: 'rgba(255,255,255,0.2)' }}>×</button>
