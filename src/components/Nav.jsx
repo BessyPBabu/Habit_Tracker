@@ -1,53 +1,32 @@
-import { useNavigate, useLocation } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
 import { Icon } from './Icons'
 
 const ITEMS = [
-  { path: '/',       label: 'Goals',  icon: 'target'   },
-  { path: '/today',  label: 'Today',  icon: 'check'    },
-  { path: '/habits', label: 'Habits', icon: 'settings' },
-  { path: '/focus',  label: 'Focus',  icon: 'focus'    },
+  { to: '/',        label: 'Home',   icon: 'home'   },
+  { to: '/today',   label: 'Today',  icon: 'check'  },
+  { to: '/habits',  label: 'Habits', icon: 'list'   },
+  { to: '/focus',   label: 'Focus',  icon: 'clock'  },
+  { to: '/me',      label: 'Me',     icon: 'user'   },
 ]
 
 export default function Nav() {
-  const navigate     = useNavigate()
-  const { pathname } = useLocation()
-  const isActive = p => p === '/' ? pathname === '/' : pathname.startsWith(p)
-
   return (
-    <nav style={{
-      position: 'fixed', bottom: 0, left: 0, right: 0,
-      background: 'rgba(18,18,18,0.97)',
-      backdropFilter: 'blur(20px)',
-      borderTop: '1px solid rgba(255,255,255,0.06)',
-      zIndex: 50,
-    }}>
-      <div style={{
-        maxWidth: 512, margin: '0 auto',
-        display: 'flex', justifyContent: 'space-around',
-        padding: '8px 8px max(12px, env(safe-area-inset-bottom))',
-      }}>
-        {ITEMS.map(({ path, label, icon }) => {
-          const active = isActive(path)
-          return (
-            <button
-              key={path}
-              onClick={() => navigate(path)}
-              style={{
-                display: 'flex', flexDirection: 'column', alignItems: 'center',
-                gap: 4, padding: '6px 14px', borderRadius: 14, border: 'none',
-                background: active ? 'rgba(22,163,74,0.15)' : 'transparent',
-                color: active ? '#4ade80' : '#6b7280',
-                cursor: 'pointer', transition: 'all 0.15s',
-                minWidth: 60,
-              }}
-            >
-              <Icon name={icon} size={20} color={active ? '#4ade80' : '#6b7280'} strokeWidth={active ? 2 : 1.5} />
-              <span style={{ fontSize: 10, fontWeight: active ? 700 : 500, letterSpacing: 0.3 }}>
+    <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-ink/80 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-lg justify-around px-2 pt-2" style={{ paddingBottom: 'max(10px, env(safe-area-inset-bottom))' }}>
+        {ITEMS.map(({ to, label, icon }) => (
+          <NavLink key={to} to={to} end={to === '/'}
+            className={({ isActive }) =>
+              `flex min-w-[58px] flex-col items-center gap-1 rounded-2xl px-2 py-1.5 text-[10.5px] font-semibold tracking-wide transition-colors ${isActive ? 'text-jade' : 'text-fg-3'}`}>
+            {({ isActive }) => (
+              <>
+                <span className={`flex h-7 w-12 items-center justify-center rounded-full transition-colors ${isActive ? 'bg-jade/12' : ''}`}>
+                  <Icon name={icon} size={19} strokeWidth={isActive ? 2 : 1.6} />
+                </span>
                 {label}
-              </span>
-            </button>
-          )
-        })}
+              </>
+            )}
+          </NavLink>
+        ))}
       </div>
     </nav>
   )

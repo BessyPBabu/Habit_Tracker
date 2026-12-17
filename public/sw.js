@@ -1,5 +1,5 @@
 // Bump this on every deploy so old caches get cleared out.
-const CACHE_NAME = 'fmwl-cache-v2';
+const CACHE_NAME = 'fmwl-cache-v4';
 const APP_SHELL = ['/manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
@@ -23,7 +23,20 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return; // don't touch cross-origin (YouTube etc.)
+  // Keep the background photo for offline use.
+  if (url.hostname === 'images.unsplash.com') {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const hit = await cache.match(request);
+        if (hit) return hit;
+        const res = await fetch(request);
+        cache.put(request, res.clone());
+        return res;
+      })
+    );
+    return;
+  }
+  if (url.origin !== self.location.origin) return; // don't touch other cross-origin (YouTube etc.)
 
   // HTML / navigations: ALWAYS go to network first.
   // This is what prevents the "installed app crashes after a redeploy" bug —

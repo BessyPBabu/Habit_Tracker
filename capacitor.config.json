@@ -1,0 +1,19 @@
+{
+  "appId": "com.formewithlove.habits",
+  "appName": "For Me With Love",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#0b0e0d",
+    "minWebViewVersion": 100
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_leaf",
+      "iconColor": "#7ee2b0"
+    },
+    "SystemBars": {
+      "style": "DARK",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}
